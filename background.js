@@ -54,6 +54,8 @@ function clicked() {
 // Converts URL to old. prefix
 function redirect(requestDetails) {
 	var url = requestDetails.url;
+	// NEW: If the URL is for media, return empty object to do nothing
+	if (url.indexOf("/media?url=") !== -1) return {};
 	// Loop through prefixes that need replacing
 	for (var i=0; i<check.length; i++) {
 		// If a prefix from 'check' array is detected then replace with the old. prefix
